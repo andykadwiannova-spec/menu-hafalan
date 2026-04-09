@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu Hafalan — Hotel Bintang</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F2E4B8;
+    --gold-dark: #8B6914;
+    --ink: #1A1610;
+    --ink-soft: #4A4035;
+    --cream: #FAF7F0;
+    --cream-dark: #F0EBE0;
+    --white: #FFFFFF;
+    --border: rgba(201,168,76,0.25);
+    --shadow: 0 2px 16px rgba(26,22,16,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    padding: 24px 20px 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--gold-dark);
+  }
+  .header-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--white);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  header h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  /* SEARCH + FILTER */
+  .controls {
+    background: var(--white);
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid var(--cream-dark);
+    position: sticky;
+    top: 86px;
+    z-index: 99;
+    box-shadow: 0 2px 8px rgba(26,22,16,0.06);
+  }
+
+  .search-wrap {
+    position: relative;
+    margin-bottom: 10px;
+  }
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 14px;
+    pointer-events: none;
+  }
+  input[type="search"] {
+    width: 100%;
+    padding: 10px 12px 10px 36px;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--cream);
+    outline: none;
+    transition: border-color .2s;
+    -webkit-appearance: none;
+  }
+  input[type="search"]:focus { border-color: var(--gold); }
+
+  .filter-scroll {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .filter-scroll::-webkit-scrollbar { display: none; }
+
+  .chip {
+    flex-shrink: 0;
+    padding: 5px 13px;
+    border-radius: 99px;
+    border: 1px solid var(--cream-dark);
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .chip.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* COUNT */
+  .count-bar {
+    padding: 10px 16px 4px;
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: 0.5px;
+  }
+
+  /* CARDS */
+  .cards {
+    padding: 8px 12px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--cream-dark);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform .15s, box-shadow .15s;
+    cursor: pointer;
+  }
+  .card:active { transform: scale(0.985); }
+
+  .card-top {
+    padding: 14px 14px 10px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card-left { flex: 1; min-width: 0; }
+
+  .menu-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--ink);
+    font-weight: 400;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .country-tag {
+    font-size: 11px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 99px;
+    letter-spacing: 0.3px;
+  }
+  .b-appetizer  { background: #E8F5F0; color: #1A7A56; }
+  .b-soup       { background: #E8F1FA; color: #1A55A0; }
+  .b-main       { background: #FDF0D5; color: #8B5A00; }
+  .b-pasta      { background: #FDE8E8; color: #9B2020; }
+  .b-salad      { background: #EBF5E0; color: #3A6B10; }
+  .b-dessert    { background: #F8E8F2; color: #8B2060; }
+  .b-sauce      { background: #EEECFE; color: #4A3AB0; }
+
+  .expand-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1px solid var(--cream-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+    color: var(--gold-dark);
+    transition: transform .25s, background .2s;
+    margin-top: 2px;
+  }
+  .card.open .expand-icon {
+    transform: rotate(180deg);
+    background: var(--gold-light);
+  }
+
+  .card-divider {
+    height: 1px;
+    background: var(--cream-dark);
+    margin: 0 14px;
+    display: none;
+  }
+  .card.open .card-divider { display: block; }
+
+  .card-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .3s ease;
+  }
+  .card.open .card-body { max-height: 300px; }
+
+  .card-desc {
+    padding: 12px 14px 14px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .card-desc strong {
+    color: var(--gold-dark);
+    font-weight: 500;
+  }
+
+  /* EMPTY STATE */
+  .empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--ink-soft);
+    display: none;
+  }
+  .empty-icon { font-size: 36px; margin-bottom: 12px; }
+  .empty p { font-size: 14px; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 16px;
+    font-size: 11px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--cream-dark);
+    background: var(--white);
+  }
+  .gold-line {
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">Panduan Waiter Profesional</div>
+  <h1>Menu <em>Fine Dining</em><br>Hotel Bintang</h1>
+</header>
+
+<div class="controls">
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input type="search" id="q" placeholder="Cari nama menu, negara, atau bahan..." oninput="render()">
+  </div>
+  <div class="filter-scroll" id="chips"></div>
+</div>
+
+<div class="count-bar" id="count"></div>
+
+<div class="cards" id="cards"></div>
+<div class="empty" id="empty">
+  <div class="empty-icon">🍽️</div>
+  <p>Menu tidak ditemukan.<br>Coba kata kunci lain.</p>
+</div>
+
+<footer>
+  <div class="gold-line"></div>
+  Panduan Hafalan Menu · Hotel Bintang
+</footer>
+
+<script>
+const data = [
+  { name:"Bruschetta", cat:"Appetizer", country:"🇮🇹 Italia", desc:"Roti baguette panggang dioles minyak zaitun, ditopping tomat segar, bawang putih, dan basil segar. Disajikan sebagai pembuka yang ringan dan harum." },
+  { name:"Beef Carpaccio", cat:"Appetizer", country:"🇮🇹 Italia", desc:"Irisan daging sapi mentah yang sangat tipis, disajikan dengan minyak zaitun, lemon, kapers, dan parmesan. Daging tidak dimasak — tekstur lembut dan segar." },
+  { name:"Salmon Gravlax", cat:"Appetizer", country:"🇸🇪 Skandinavia", desc:"Salmon yang di-cure (direndam) dalam campuran garam, gula, dan dill selama beberapa hari tanpa dimasak. Disajikan dengan roti tipis dan mustard sauce." },
+  { name:"Shrimp Cocktail", cat:"Appetizer", country:"🇺🇸 Amerika Serikat", desc:"Udang rebus yang disajikan dingin bersama cocktail sauce (saus tomat dengan horseradish). Klasik banquet dan fine dining Amerika." },
+  { name:"Foie Gras Terrine", cat:"Appetizer", country:"🇫🇷 Perancis", desc:"Hati angsa atau bebek berlemak yang diproses menjadi terrine (loaf dingin). Disajikan dengan brioche toast dan selai buah asam. Tekstur sangat lembut dan kaya rasa." },
+  { name:"Oyster on the Half Shell", cat:"Appetizer", country:"🇫🇷 Perancis", desc:"Tiram segar disajikan mentah dalam cangkang, dengan lemon dan mignonette sauce (cuka + bawang). Harus segar dan berbau laut bersih — tidak amis." },
+  { name:"Tuna Tataki", cat:"Appetizer", country:"🇯🇵 Jepang", desc:"Tuna yang dibakar sebentar di luar tetapi masih mentah di dalam, diiris tipis, dan disajikan dengan ponzu sauce dan daikon parut." },
+  { name:"Spring Roll", cat:"Appetizer", country:"🇨🇳 Tiongkok / Asia Tenggara", desc:"Gulungan kulit tipis berisi sayuran, daging, atau seafood, digoreng crispy. Berbeda dengan lumpia — isian spring roll lebih ringan dan segar." },
+  { name:"Caprese Salad", cat:"Salad", country:"🇮🇹 Italia", desc:"Irisan tomat, mozzarella segar, dan daun basil. Disiram extra virgin olive oil dan balsamic glaze. Nama berasal dari Pulau Capri, Italia." },
+  { name:"Caesar Salad", cat:"Salad", country:"🇲🇽 Meksiko / Amerika", desc:"Romaine lettuce dengan dressing Caesar (telur, anchovy, lemon, parmesan, worcestershire). Ditaburi crouton dan parmesan. Diciptakan oleh Caesar Cardini di Tijuana." },
+  { name:"Niçoise Salad", cat:"Salad", country:"🇫🇷 Perancis", desc:"Salad dari Nice, Perancis Selatan. Berisi tuna, olive hitam, telur rebus, buncis, kentang, dan anchovy. Dressing: vinaigrette klasik." },
+  { name:"Greek Salad", cat:"Salad", country:"🇬🇷 Yunani", desc:"Mentimun, tomat, olive kalamata, paprika, bawang merah, dan keju feta. Dressing sederhana: minyak zaitun dan oregano kering. Segar dan ringan." },
+  { name:"Waldorf Salad", cat:"Salad", country:"🇺🇸 Amerika Serikat", desc:"Apel, seledri, anggur, kenari, dan mayonnaise. Diciptakan di Hotel Waldorf-Astoria New York. Perpaduan manis, creamy, dan renyah." },
+  { name:"Bouillabaisse", cat:"Soup", country:"🇫🇷 Perancis", desc:"Sup seafood khas Marseille berisi beragam ikan dan kerang, dimasak dengan saffron, tomat, dan bumbu Provençal. Disajikan dengan rouille (saus pedas) dan roti." },
+  { name:"Vichyssoise", cat:"Soup", country:"🇫🇷 Perancis", desc:"Sup krim dari kentang dan bawang daun (leek) yang disajikan DINGIN. Warna putih krem, tekstur sangat halus. Hidangan musim panas Prancis." },
+  { name:"French Onion Soup", cat:"Soup", country:"🇫🇷 Perancis", desc:"Sup bawang bombay yang dikaramelisasi dalam kaldu sapi, disajikan dalam mangkuk dengan crouton dan keju gruyère yang dilelehkan dengan oven/broiler." },
+  { name:"Tom Yum Goong", cat:"Soup", country:"🇹🇭 Thailand", desc:"Sup asam pedas khas Thailand dengan udang, serai, daun jeruk purut, galangal, cabai, dan mushroom. Rasa dominan: asam, pedas, dan harum." },
+  { name:"Minestrone", cat:"Soup", country:"🇮🇹 Italia", desc:"Sup sayuran Italia yang kaya: tomat, kacang, pasta atau nasi, zucchini, wortel, dan seledri. Bisa disajikan dengan taburan parmesan." },
+  { name:"Lobster Bisque", cat:"Soup", country:"🇫🇷 Perancis", desc:"Sup krim mewah dari kaldu lobster yang pekat, dengan sedikit cognac atau sherry. Warna merah-oranye, tekstur sangat creamy dan smooth." },
+  { name:"Gazpacho", cat:"Soup", country:"🇪🇸 Spanyol", desc:"Sup tomat mentah yang disajikan DINGIN. Berisi tomat, mentimun, paprika, bawang, minyak zaitun, dan cuka. Asli dari Andalusia, Spanyol." },
+  { name:"Consommé", cat:"Soup", country:"🇫🇷 Perancis", desc:"Kaldu sapi atau ayam yang dimurnikan hingga sangat jernih dan pekat. Memerlukan teknik clarification dengan egg raft. Standar fine dining klasik." },
+  { name:"Pho", cat:"Soup", country:"🇻🇳 Vietnam", desc:"Sup mi bening khas Vietnam berbahan kaldu tulang sapi yang dimasak lama dengan rempah (kayu manis, pekak, jahe). Disajikan dengan irisan daging sapi, tauge, dan daun ketumbar." },
+  { name:"Beef Wellington", cat:"Main Course", country:"🇬🇧 Inggris", desc:"Tenderloin sapi yang dibalut duxelles (pasta mushroom) dan dibungkus puff pastry, lalu dipanggang. Ikon fine dining Inggris. Disajikan dengan saus demi-glace." },
+  { name:"Duck à l'Orange", cat:"Main Course", country:"🇫🇷 Perancis", desc:"Bebek panggang dengan saus jeruk manis (biasanya grand marnier). Perpaduan daging kaya dengan keasaman buah. Klasik masakan Prancis bourgeoise." },
+  { name:"Chicken Cordon Bleu", cat:"Main Course", country:"🇨🇭 Swiss / Perancis", desc:"Dada ayam yang diisi ham dan keju swiss, dipanir dan digoreng atau dipanggang. Gurih, creamy, dan crispy. Sering disajikan dengan saus cream." },
+  { name:"Rack of Lamb", cat:"Main Course", country:"🇫🇷 Perancis / Mediterania", desc:"Iga domba muda yang dipanggang, biasanya dengan herb crust (remah roti, mustard, rosemary). Tulangnya dibersihkan (frenched). Simbol kemewahan fine dining." },
+  { name:"Chateaubriand", cat:"Main Course", country:"🇫🇷 Perancis", desc:"Potongan tebal dari center tenderloin sapi, untuk 2 orang. Dimasak medium-rare. Disajikan dengan Béarnaise sauce. Nama dari penulis François-René de Chateaubriand." },
+  { name:"Sole Meunière", cat:"Main Course", country:"🇫🇷 Perancis", desc:"Ikan sole yang dilumuri tepung (meunière = miller's wife) dan digoreng dalam mentega coklat. Sederhana tapi tekniknya menuntut presisi tinggi." },
+  { name:"Wiener Schnitzel", cat:"Main Course", country:"🇦🇹 Austria", desc:"Daging sapi muda (veal) tipis yang dipanir dan digoreng kering. Aslinya harus menggunakan veal, bukan ayam. Disajikan dengan lemon dan salad kentang." },
+  { name:"Peking Duck", cat:"Main Course", country:"🇨🇳 Tiongkok", desc:"Bebek utuh yang dikeringkan dengan proses khusus lalu dipanggang hingga kulit sangat crispy. Disajikan dengan pancake tipis, daun bawang, mentimun, dan hoisin sauce." },
+  { name:"Paella Valenciana", cat:"Main Course", country:"🇪🇸 Spanyol", desc:"Nasi khas Valencia yang dimasak dalam wajan besar (paellera) dengan saffron, seafood atau daging ayam dan kelinci. Ciri khas: socarrat (kerak nasi di bagian bawah)." },
+  { name:"Osso Buco", cat:"Main Course", country:"🇮🇹 Italia", desc:"Betis sapi muda (veal shank) yang dibraised perlahan dengan wine putih, tomat, dan sayuran. Disajikan dengan gremolata (lemon, bawang putih, peterseli) dan risotto." },
+  { name:"Lobster Thermidor", cat:"Main Course", country:"🇫🇷 Perancis", desc:"Lobster yang dimasak dengan saus cream, cognac, dan tarragon, lalu dibakar dengan keju di atasnya. Hidangan spektakuler dan sangat mewah." },
+  { name:"Coq au Vin", cat:"Main Course", country:"🇫🇷 Perancis", desc:"Ayam yang dibraised dalam wine merah (biasanya Burgundy) dengan mushroom, bawang mutiara, dan lardon (potongan bacon). Dimasak perlahan hingga sangat empuk." },
+  { name:"Risotto alla Milanese", cat:"Pasta & Risotto", country:"🇮🇹 Italia", desc:"Risotto khas Milan dengan saffron sehingga berwarna kuning emas. Menggunakan beras arborio atau carnaroli. Tekstur creamy (all'onda). Pasangan klasik osso buco." },
+  { name:"Spaghetti Carbonara", cat:"Pasta & Risotto", country:"🇮🇹 Italia", desc:"Pasta dengan saus dari telur, parmesan/pecorino, guanciale (pipi babi), dan lada hitam. Tanpa krim! Saus dibuat dari panas pasta saja — ini yang membedakannya." },
+  { name:"Tagliatelle al Ragù", cat:"Pasta & Risotto", country:"🇮🇹 Italia", desc:"Pasta pita telur dengan ragù daging (bolognese asli). Ragù = daging cincang sapi dimasak lama dengan wine merah dan sedikit tomat. Asalnya dari Bologna." },
+  { name:"Gnocchi al Pesto", cat:"Pasta & Risotto", country:"🇮🇹 Italia", desc:"Gnocchi = bola-bola kecil dari kentang dan tepung. Pesto = saus dari basil segar, pinus, parmesan, bawang putih, minyak zaitun. Asal pesto dari Genoa." },
+  { name:"Risotto ai Frutti di Mare", cat:"Pasta & Risotto", country:"🇮🇹 Italia", desc:"Risotto dengan seafood segar: udang, kerang, cumi. Menggunakan kaldu ikan dan wine putih. Tidak memakai keju — seafood dan keju jarang dikombinasikan di Italia." },
+  { name:"Hollandaise", cat:"Sauce", country:"🇫🇷 Perancis", desc:"Saus mentega emulsi dari kuning telur, mentega cair, dan lemon. Salah satu dari 5 saus induk (mother sauce) Prancis. Sensitif suhu. Cocok untuk asparagus dan eggs benedict." },
+  { name:"Béarnaise", cat:"Sauce", country:"🇫🇷 Perancis", desc:"Turunan hollandaise dengan tambahan tarragon, shallot, dan cuka wine. Pasangan klasik untuk steak, khususnya chateaubriand." },
+  { name:"Demi-Glace", cat:"Sauce", country:"🇫🇷 Perancis", desc:"Saus coklat pekat dari kaldu sapi yang direduksi berjam-jam. Dasar dari banyak saus daging. Sangat kaya, glossy, dan beraroma dalam." },
+  { name:"Velouté", cat:"Sauce", country:"🇫🇷 Perancis", desc:"Saus induk dari kaldu (ayam, ikan, atau sapi) dan roux (mentega + tepung). Dasar untuk supreme sauce, allemande, dan turunan lainnya." },
+  { name:"Beurre Blanc", cat:"Sauce", country:"🇫🇷 Perancis", desc:"Saus emulsi dari mentega dingin, wine putih, dan shallot. Tidak ada telur. Sangat ringan dan kaya mentega. Saus klasik untuk hidangan ikan." },
+  { name:"Crème Brûlée", cat:"Dessert", country:"🇫🇷 Perancis", desc:"Custard krim vanila yang dipanggang au bain marie, lalu ditaburi gula yang dibakar dengan torch hingga membentuk lapisan karamel krispi di atasnya." },
+  { name:"Tiramisu", cat:"Dessert", country:"🇮🇹 Italia", desc:"Lapisan biscuit savoiardi yang dicelup espresso, krim mascarpone dengan telur dan gula, lalu ditaburi bubuk kakao. Tanpa dimasak. Nama = 'angkat aku' dalam bahasa Italia." },
+  { name:"Soufflé au Chocolat", cat:"Dessert", country:"🇫🇷 Perancis", desc:"Kue coklat yang mengembang di oven berkat putih telur yang dikocok. Harus segera disajikan setelah keluar oven — akan mengempis dalam hitungan menit. Sangat teknikal." },
+  { name:"Panna Cotta", cat:"Dessert", country:"🇮🇹 Italia", desc:"Krim susu yang diset dengan gelatin, disajikan dingin dengan saus berry atau caramel. Nama = 'krim yang dimasak'. Berasal dari Piedmont, Italia Utara." },
+  { name:"Profiterole", cat:"Dessert", country:"🇫🇷 Perancis", desc:"Bola-bola choux pastry yang diisi krim atau es krim, disiram saus coklat panas. Adonan choux = air, mentega, tepung, telur — tanpa baking powder." },
+  { name:"Tarte Tatin", cat:"Dessert", country:"🇫🇷 Perancis", desc:"Tart apel terbalik (upside-down) yang dipanggang dengan karamel di bawahnya. Saat disajikan, dibalik sehingga sisi karamel berada di atas. Asal: Loir-et-Cher, Perancis." },
+  { name:"Baklava", cat:"Dessert", country:"🇹🇷 Turki / Timur Tengah", desc:"Lapisan filo pastry tipis dengan isian kacang (pistachio, walnut) dan disiram sirup madu atau gula. Manis, renyah, dan berlapis-lapis. Populer di hotel bintang Timur Tengah." },
+  { name:"Mochi Ice Cream", cat:"Dessert", country:"🇯🇵 Jepang", desc:"Es krim yang dibungkus adonan mochi (beras ketan yang ditumbuk hingga kenyal dan lembut). Tersedia berbagai rasa. Disajikan dalam kondisi beku." },
+  { name:"Crêpe Suzette", cat:"Dessert", country:"🇫🇷 Perancis", desc:"Crêpe tipis yang dilipat dan disiram saus jeruk dengan Grand Marnier atau Cointreau, lalu diflambé (dinyalakan) di depan tamu. Teatrikal dan dramatis — pengalaman visual." },
+  { name:"Molten Lava Cake", cat:"Dessert", country:"🇫🇷 Perancis / Amerika", desc:"Kue coklat individual yang dipanggang sebentar sehingga bagian luar matang tapi tengahnya masih cair seperti lava. Disajikan langsung dari oven dengan es krim vanilla." },
+];
+
+const cats = ["Semua", ...new Set(data.map(d => d.cat))];
+const catClass = {
+  'Appetizer':'b-appetizer','Soup':'b-soup','Main Course':'b-main',
+  'Pasta & Risotto':'b-pasta','Salad':'b-salad','Dessert':'b-dessert','Sauce':'b-sauce'
+};
+let active = "Semua";
+
+// Render filter chips
+document.getElementById('chips').innerHTML = cats.map(c =>
+  `<button class="chip${c===active?' active':''}" onclick="setcat('${c}')">${c}</button>`
+).join('');
+
+function setcat(c) {
+  active = c;
+  document.querySelectorAll('.chip').forEach((el,i) => {
+    el.classList.toggle('active', cats[i] === c);
+  });
+  render();
+}
+
+function highlight(text, q) {
+  if (!q) return text;
+  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+  return text.replace(re, '<strong>$1</strong>');
+}
+
+function render() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const filtered = data.filter(d =>
+    (active === "Semua" || d.cat === active) &&
+    (!q || d.name.toLowerCase().includes(q) || d.country.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q))
+  );
+
+  document.getElementById('count').textContent =
+    filtered.length + ' menu' + (q ? ` untuk "${document.getElementById('q').value}"` : '');
+
+  const container = document.getElementById('cards');
+  const empty = document.getElementById('empty');
+
+  if (filtered.length === 0) {
+    container.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  container.innerHTML = filtered.map((d, i) => `
+    <div class="card" id="card-${i}" onclick="toggle(${i})">
+      <div class="card-top">
+        <div class="card-left">
+          <div class="menu-name">${highlight(d.name, q)}</div>
+          <div class="card-meta">
+            <span class="country-tag">${highlight(d.country, q)}</span>
+            <span class="badge ${catClass[d.cat]||''}">${d.cat}</span>
+          </div>
+        </div>
+        <div class="expand-icon">▾</div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-body">
+        <div class="card-desc">${highlight(d.desc, q)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggle(i) {
+  const card = document.getElementById('card-'+i);
+  card.classList.toggle('open');
+}
+
+render();
+</script>
+</body>
+</html>
