@@ -195,13 +195,15 @@
     border-radius: 99px;
     letter-spacing: 0.3px;
   }
-  .b-appetizer  { background: #E8F5F0; color: #1A7A56; }
-  .b-soup       { background: #E8F1FA; color: #1A55A0; }
-  .b-main       { background: #FDF0D5; color: #8B5A00; }
-  .b-pasta      { background: #FDE8E8; color: #9B2020; }
-  .b-salad      { background: #EBF5E0; color: #3A6B10; }
-  .b-dessert    { background: #F8E8F2; color: #8B2060; }
-  .b-sauce      { background: #EEECFE; color: #4A3AB0; }
+  .b-appetizer   { background: #E8F5F0; color: #1A7A56; }
+  .b-clearsoup   { background: #E8F1FA; color: #1A55A0; }
+  .b-creamsoup   { background: #FFF3E0; color: #8B5000; }
+  .b-main        { background: #FDF0D5; color: #8B5A00; }
+  .b-pasta       { background: #FDE8E8; color: #9B2020; }
+  .b-salad       { background: #EBF5E0; color: #3A6B10; }
+  .b-dessert     { background: #F8E8F2; color: #8B2060; }
+  .b-sauce       { background: #EEECFE; color: #4A3AB0; }
+  .b-indonesia   { background: #FFF0E0; color: #9B4400; border: 1px solid #F4A044; }
 
   .expand-icon {
     width: 26px;
@@ -320,15 +322,19 @@ const data = [
   { name:"Niçoise Salad", cat:"Salad", country:"🇫🇷 Perancis", desc:"Salad dari Nice, Perancis Selatan. Berisi tuna, olive hitam, telur rebus, buncis, kentang, dan anchovy. Dressing: vinaigrette klasik." },
   { name:"Greek Salad", cat:"Salad", country:"🇬🇷 Yunani", desc:"Mentimun, tomat, olive kalamata, paprika, bawang merah, dan keju feta. Dressing sederhana: minyak zaitun dan oregano kering. Segar dan ringan." },
   { name:"Waldorf Salad", cat:"Salad", country:"🇺🇸 Amerika Serikat", desc:"Apel, seledri, anggur, kenari, dan mayonnaise. Diciptakan di Hotel Waldorf-Astoria New York. Perpaduan manis, creamy, dan renyah." },
-  { name:"Bouillabaisse", cat:"Soup", country:"🇫🇷 Perancis", desc:"Sup seafood khas Marseille berisi beragam ikan dan kerang, dimasak dengan saffron, tomat, dan bumbu Provençal. Disajikan dengan rouille (saus pedas) dan roti." },
-  { name:"Vichyssoise", cat:"Soup", country:"🇫🇷 Perancis", desc:"Sup krim dari kentang dan bawang daun (leek) yang disajikan DINGIN. Warna putih krem, tekstur sangat halus. Hidangan musim panas Prancis." },
-  { name:"French Onion Soup", cat:"Soup", country:"🇫🇷 Perancis", desc:"Sup bawang bombay yang dikaramelisasi dalam kaldu sapi, disajikan dalam mangkuk dengan crouton dan keju gruyère yang dilelehkan dengan oven/broiler." },
-  { name:"Tom Yum Goong", cat:"Soup", country:"🇹🇭 Thailand", desc:"Sup asam pedas khas Thailand dengan udang, serai, daun jeruk purut, galangal, cabai, dan mushroom. Rasa dominan: asam, pedas, dan harum." },
-  { name:"Minestrone", cat:"Soup", country:"🇮🇹 Italia", desc:"Sup sayuran Italia yang kaya: tomat, kacang, pasta atau nasi, zucchini, wortel, dan seledri. Bisa disajikan dengan taburan parmesan." },
-  { name:"Lobster Bisque", cat:"Soup", country:"🇫🇷 Perancis", desc:"Sup krim mewah dari kaldu lobster yang pekat, dengan sedikit cognac atau sherry. Warna merah-oranye, tekstur sangat creamy dan smooth." },
-  { name:"Gazpacho", cat:"Soup", country:"🇪🇸 Spanyol", desc:"Sup tomat mentah yang disajikan DINGIN. Berisi tomat, mentimun, paprika, bawang, minyak zaitun, dan cuka. Asli dari Andalusia, Spanyol." },
-  { name:"Consommé", cat:"Soup", country:"🇫🇷 Perancis", desc:"Kaldu sapi atau ayam yang dimurnikan hingga sangat jernih dan pekat. Memerlukan teknik clarification dengan egg raft. Standar fine dining klasik." },
-  { name:"Pho", cat:"Soup", country:"🇻🇳 Vietnam", desc:"Sup mi bening khas Vietnam berbahan kaldu tulang sapi yang dimasak lama dengan rempah (kayu manis, pekak, jahe). Disajikan dengan irisan daging sapi, tauge, dan daun ketumbar." },
+  { name:"Bouillabaisse", cat:"Clear Soup", country:"🇫🇷 Perancis", desc:"Sup seafood khas Marseille berisi beragam ikan dan kerang, dimasak dengan saffron, tomat, dan bumbu Provençal. Kaldu bening kemerahan. Disajikan dengan rouille (saus pedas) dan roti." },
+  { name:"French Onion Soup", cat:"Clear Soup", country:"🇫🇷 Perancis", desc:"Sup bawang bombay yang dikaramelisasi dalam kaldu sapi bening, disajikan dalam mangkuk dengan crouton dan keju gruyère yang dilelehkan dengan oven/broiler. Kaldu coklat jernih." },
+  { name:"Tom Yum Goong", cat:"Clear Soup", country:"🇹🇭 Thailand", desc:"Sup asam pedas khas Thailand dengan udang, serai, daun jeruk purut, galangal, cabai, dan mushroom. Kaldu bening — rasa dominan: asam, pedas, dan harum." },
+  { name:"Minestrone", cat:"Clear Soup", country:"🇮🇹 Italia", desc:"Sup sayuran Italia yang kaya: tomat, kacang, pasta atau nasi, zucchini, wortel, dan seledri. Kaldu berbasis tomat yang ringan dan jernih. Bisa disajikan dengan taburan parmesan." },
+  { name:"Gazpacho", cat:"Clear Soup", country:"🇪🇸 Spanyol", desc:"Sup tomat mentah yang disajikan DINGIN. Berisi tomat, mentimun, paprika, bawang, minyak zaitun, dan cuka. Tekstur cair bening segar. Asli dari Andalusia, Spanyol." },
+  { name:"Consommé", cat:"Clear Soup", country:"🇫🇷 Perancis", desc:"Kaldu sapi atau ayam yang dimurnikan hingga sangat jernih dan pekat. Memerlukan teknik clarification dengan egg raft. Harus benar-benar bening seperti kaca. Standar fine dining klasik." },
+  { name:"Pho", cat:"Clear Soup", country:"🇻🇳 Vietnam", desc:"Sup mi bening khas Vietnam berbahan kaldu tulang sapi yang dimasak lama dengan rempah (kayu manis, pekak, jahe). Kaldu jernih kecoklatan. Disajikan dengan irisan daging sapi, tauge, dan daun ketumbar." },
+  { name:"Vichyssoise", cat:"Cream Soup", country:"🇫🇷 Perancis", desc:"Sup krim dari kentang dan bawang daun (leek) yang disajikan DINGIN. Warna putih krem, tekstur sangat halus dan lembut. Ciri cream soup: menggunakan krim/susu sehingga opaque." },
+  { name:"Lobster Bisque", cat:"Cream Soup", country:"🇫🇷 Perancis", desc:"Sup krim mewah dari kaldu lobster yang pekat, dengan sedikit cognac atau sherry. Warna merah-oranye, tekstur sangat creamy dan smooth. Bisque = cream soup berbasis seafood." },
+  { name:"Cream of Mushroom", cat:"Cream Soup", country:"🇫🇷 Perancis", desc:"Sup jamur yang diblender halus dengan krim dan kaldu ayam. Warna putih keabu-abuan, tekstur beludru. Salah satu cream soup paling umum di menu hotel bintang." },
+  { name:"Cream of Asparagus", cat:"Cream Soup", country:"🇫🇷 Perancis", desc:"Sup asparagus yang diblender dengan krim, butter, dan kaldu. Warna hijau pucat, rasa segar dan lembut. Disajikan dengan asparagus tip sebagai garnish." },
+  { name:"Pumpkin Soup", cat:"Cream Soup", country:"🇫🇷 Perancis / Amerika", desc:"Sup labu kuning yang dihaluskan dengan krim, bawang, dan kaldu. Warna oranye pekat, manis alami. Umumnya disajikan dengan sour cream dan biji labu panggang." },
+  // MAIN COURSE
   { name:"Beef Wellington", cat:"Main Course", country:"🇬🇧 Inggris", desc:"Tenderloin sapi yang dibalut duxelles (pasta mushroom) dan dibungkus puff pastry, lalu dipanggang. Ikon fine dining Inggris. Disajikan dengan saus demi-glace." },
   { name:"Duck à l'Orange", cat:"Main Course", country:"🇫🇷 Perancis", desc:"Bebek panggang dengan saus jeruk manis (biasanya grand marnier). Perpaduan daging kaya dengan keasaman buah. Klasik masakan Prancis bourgeoise." },
   { name:"Chicken Cordon Bleu", cat:"Main Course", country:"🇨🇭 Swiss / Perancis", desc:"Dada ayam yang diisi ham dan keju swiss, dipanir dan digoreng atau dipanggang. Gurih, creamy, dan crispy. Sering disajikan dengan saus cream." },
@@ -361,12 +367,30 @@ const data = [
   { name:"Mochi Ice Cream", cat:"Dessert", country:"🇯🇵 Jepang", desc:"Es krim yang dibungkus adonan mochi (beras ketan yang ditumbuk hingga kenyal dan lembut). Tersedia berbagai rasa. Disajikan dalam kondisi beku." },
   { name:"Crêpe Suzette", cat:"Dessert", country:"🇫🇷 Perancis", desc:"Crêpe tipis yang dilipat dan disiram saus jeruk dengan Grand Marnier atau Cointreau, lalu diflambé (dinyalakan) di depan tamu. Teatrikal dan dramatis — pengalaman visual." },
   { name:"Molten Lava Cake", cat:"Dessert", country:"🇫🇷 Perancis / Amerika", desc:"Kue coklat individual yang dipanggang sebentar sehingga bagian luar matang tapi tengahnya masih cair seperti lava. Disajikan langsung dari oven dengan es krim vanilla." },
+
+  // MASAKAN INDONESIA
+  { name:"Soto Betawi", cat:"Masakan Indonesia", country:"🇮🇩 Jakarta / Betawi", desc:"Sup sapi khas Betawi dengan kuah santan atau susu yang kaya. Isian: daging sapi, jeroan (pilihan), tomat, kentang goreng, dan emping. Disajikan dengan acar dan sambal. Termasuk cream soup tradisional Indonesia." },
+  { name:"Soto Ayam Lamongan", cat:"Masakan Indonesia", country:"🇮🇩 Jawa Timur", desc:"Sup ayam bening kuning khas Lamongan dengan kunyit dan serai. Isian: suwiran ayam, telur rebus, tahu, bihun. Koya (campuran kerupuk udang + bawang putih goreng) adalah ciri khasnya. Termasuk clear soup." },
+  { name:"Rawon", cat:"Masakan Indonesia", country:"🇮🇩 Jawa Timur", desc:"Sup daging sapi berkuah hitam pekat khas Surabaya. Warna hitam berasal dari kluwek (buah kepayang). Rasa kaya, sedikit earthy. Disajikan dengan tauge pendek, telur asin, dan sambal. Clear soup berwarna gelap." },
+  { name:"Rendang Sapi", cat:"Masakan Indonesia", country:"🇮🇩 Sumatera Barat / Minangkabau", desc:"Daging sapi yang dimasak lama dalam santan dan rempah (serai, jahe, lengkuas, cabai, kunyit) hingga kering dan sangat pekat. Bukan berkuah — ini dry curry. Masuk daftar makanan terenak dunia versi CNN." },
+  { name:"Bebek Betutu", cat:"Masakan Indonesia", country:"🇮🇩 Bali", desc:"Bebek utuh yang dilumuri base genep (bumbu Bali lengkap: serai, jahe, kunyit, kemiri, terasi, dll), dibungkus daun pisang, lalu dipanggang atau dikukus berjam-jam hingga sangat empuk dan harum." },
+  { name:"Ikan Pepes Jantung Pisang", cat:"Masakan Indonesia", country:"🇮🇩 Jawa Barat / Sunda", desc:"Ikan atau jantung pisang yang dibumbui dan dibungkus daun pisang lalu dikukus atau dibakar. Teknik pepes menghasilkan aroma daun pisang yang khas dan bumbu yang meresap sempurna." },
+  { name:"Gudeg Yogyakarta", cat:"Masakan Indonesia", country:"🇮🇩 DI Yogyakarta", desc:"Nangka muda (gori) yang dimasak lama dalam santan, air kelapa, dan rempah hingga berwarna coklat tua dan manis. Disajikan dengan ayam kampung, telur, krecek (kulit sapi), dan sambal goreng." },
+  { name:"Nasi Liwet Solo", cat:"Masakan Indonesia", country:"🇮🇩 Jawa Tengah / Solo", desc:"Nasi yang dimasak dengan santan, serai, daun salam, dan kaldu ayam sehingga gurih dan harum. Disajikan dengan ayam suwir, labu siam, telur pindang, dan areh (krim santan kental)." },
+  { name:"Pindang Patin", cat:"Masakan Indonesia", country:"🇮🇩 Sumatera Selatan / Palembang", desc:"Sup ikan patin (catfish) berkuah asam segar khas Palembang. Bumbu: tomat, cabai, serai, kemangi, dan belimbing wuluh. Kaldu bening kekuningan — termasuk clear soup. Segar dan sedikit pedas." },
+  { name:"Ayam Taliwang", cat:"Masakan Indonesia", country:"🇮🇩 Nusa Tenggara Barat / Lombok", desc:"Ayam kampung muda yang dibelah, dibakar, dan dilumuri bumbu taliwang khas Lombok: cabai, bawang putih, terasi, kencur, dan tomat. Sangat pedas dan harum. Disajikan dengan plecing kangkung." },
+  { name:"Papeda dengan Kuah Kuning", cat:"Masakan Indonesia", country:"🇮🇩 Maluku / Papua", desc:"Bubur sagu kental (papeda) yang dimakan bersama kuah kuning berbahan ikan tongkol atau gabus, kunyit, jahe, dan daun kemangi. Makanan pokok masyarakat timur Indonesia pengganti nasi." },
+  { name:"Mie Celor Palembang", cat:"Masakan Indonesia", country:"🇮🇩 Sumatera Selatan", desc:"Mi kuning tebal dalam kuah santan dan kaldu udang yang kental, dipenuhi udang segar, tauge, dan telur rebus. Ciri khas: kuahnya cream (santan) berwarna oranye keemasan dari kaldu udang." },
+  { name:"Konro Bakar Makassar", cat:"Masakan Indonesia", country:"🇮🇩 Sulawesi Selatan / Makassar", desc:"Iga sapi yang dimarinasi dalam bumbu rempah khas (kluwek, ketumbar, jintan) lalu dibakar. Kuah konro berwarna hitam kecoklatan dari kluwek. Disajikan dengan buras (ketupat santan) dan sambal." },
+  { name:"Sate Lilit Bali", cat:"Masakan Indonesia", country:"🇮🇩 Bali", desc:"Sate khas Bali dari daging cincang (ikan, ayam, atau babi) yang dicampur kelapa parut dan rempah base genep, lalu dililitkan pada batang serai atau bambu dan dibakar. Aroma kelapa dan serai sangat kuat." },
+  { name:"Es Dawet Ireng", cat:"Masakan Indonesia", country:"🇮🇩 Jawa Tengah / Purworejo", desc:"Minuman tradisional Jawa dengan cendol hitam (dari abu jerami) dalam santan segar dan gula jawa cair. Disajikan di atas es. Cocok sebagai welcome drink atau dessert tradisional di hotel." },
 ];
 
-const cats = ["Semua", ...new Set(data.map(d => d.cat))];
+const cats = ["Semua", "Appetizer", "Salad", "Clear Soup", "Cream Soup", "Main Course", "Pasta & Risotto", "Sauce", "Dessert", "Masakan Indonesia"];
 const catClass = {
-  'Appetizer':'b-appetizer','Soup':'b-soup','Main Course':'b-main',
-  'Pasta & Risotto':'b-pasta','Salad':'b-salad','Dessert':'b-dessert','Sauce':'b-sauce'
+  'Appetizer':'b-appetizer','Clear Soup':'b-clearsoup','Cream Soup':'b-creamsoup',
+  'Main Course':'b-main','Pasta & Risotto':'b-pasta','Salad':'b-salad',
+  'Dessert':'b-dessert','Sauce':'b-sauce','Masakan Indonesia':'b-indonesia'
 };
 let active = "Semua";
 
